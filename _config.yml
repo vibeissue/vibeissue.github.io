@@ -31,6 +31,8 @@ faq_en:
     answer: "Yes. Run python scripts/adopt.py --target ../my-repo --repo myorg/my-app. It copies the CLI, labels, issue templates, and agent instruction files for multiple platforms, then writes tracker/github_repo with your slug."
   - question: "Where does the token live?"
     answer: "Set GITHUB_TOKEN as an environment variable (Windows, macOS, Linux). Alternatives: .env (gitignored) or .secrets/github_token. On Windows, the CLI can also read user env vars from the registry if the IDE terminal does not inherit them. Never commit tokens or paste them in chat."
+  - question: "What are the guardrails?"
+    answer: "New in 0.2.0: Claude Code hooks installed with vibeissue guardrails init. The agent must write a plan (.vibeissue/PLAN.md) before editing, may only touch files listed in it, and cannot stop while tests fail or acceptance criteria are unchecked. Destructive commands (push --force, reset --hard, rm -rf) are blocked. Other agents get the same workflow as rules in AGENTS.md."
 
 faq_it:
   - question: "Cos'è Vibeissue?"
@@ -45,6 +47,8 @@ faq_it:
     answer: "Sì. Esegui python scripts/adopt.py --target ../my-repo --repo myorg/my-app. Copia CLI, label, template issue e file istruzioni per più piattaforme, poi scrive tracker/github_repo con il tuo slug."
   - question: "Dove metto il token?"
     answer: "Imposta GITHUB_TOKEN come variabile d'ambiente (Windows, macOS, Linux). Alternative: .env (gitignored) o .secrets/github_token. Su Windows la CLI può leggere anche le variabili utente dal registry se il terminale IDE non le eredita. Mai committare token o incollarli in chat."
+  - question: "Cosa sono i guardrail?"
+    answer: "Novità della 0.2.0: hook di Claude Code installati con vibeissue guardrails init. L'agente deve scrivere un piano (.vibeissue/PLAN.md) prima di modificare, può toccare solo i file elencati e non può chiudere con test rossi o criteri di accettazione non spuntati. I comandi distruttivi (push --force, reset --hard, rm -rf) sono bloccati. Gli altri agenti ricevono lo stesso flusso come regole in AGENTS.md."
 
 social:
   github: "https://github.com/vibeissue/vibeissue"

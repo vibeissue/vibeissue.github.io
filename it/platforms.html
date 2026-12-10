@@ -51,7 +51,7 @@ permalink: /it/platforms/
                 </thead>
                 <tbody class="text-gray-600 dark:text-gray-400 divide-y divide-gray-200 dark:divide-white/10">
                     <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Cursor</td><td class="p-4 font-mono text-xs">.cursor/rules/github-issues.mdc</td><td class="p-4">Percorso più testato · <code>alwaysApply</code></td></tr>
-                    <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Claude Code</td><td class="p-4 font-mono text-xs">CLAUDE.md · AGENTS.md</td><td class="p-4">VS Code, CLI o desktop</td></tr>
+                    <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Claude Code</td><td class="p-4 font-mono text-xs">CLAUDE.md · AGENTS.md</td><td class="p-4">VS Code, CLI o desktop · <a href="/docs/it/agent/guardrails/" class="text-brand-purple hover:underline">guardrail</a> opzionali</td></tr>
                     <tr><td class="p-4 font-bold text-gray-900 dark:text-white">GitHub Copilot</td><td class="p-4 font-mono text-xs">.github/copilot-instructions.md</td><td class="p-4">VS Code e Visual Studio</td></tr>
                     <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Windsurf</td><td class="p-4 font-mono text-xs">.windsurfrules</td><td class="p-4">Copia da AGENTS.md</td></tr>
                     <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Cline</td><td class="p-4 font-mono text-xs">.clinerules</td><td class="p-4">Istruzioni custom in VS Code</td></tr>
@@ -80,6 +80,7 @@ permalink: /it/platforms/
                     <li>Adotta vibeissue — vengono copiati <code>CLAUDE.md</code> e <code>AGENTS.md</code>.</li>
                     <li>Apri la <strong>root del repository</strong> in VS Code (non una sottocartella).</li>
                     <li>Installa Claude Code e chiedi: <em>«Apri issue per…»</em> — deve eseguire lo script Python.</li>
+                    <li>Opzionale: <code>vibeissue guardrails init --lang it</code> aggiunge hook che impongono piano → modifiche nello scope → verifica. Lavora una issue con <code>/next 42</code>.</li>
                 </ol>
             </div>
             <div class="card-glow bg-gray-50 dark:bg-[#111] p-8 border border-gray-200 dark:border-white/10">

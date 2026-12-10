@@ -132,11 +132,60 @@ permalink: /en/
     </div>
 </section>
 
+<section id="guardrails" class="py-32 px-6 bg-white dark:bg-brand-dark border-b border-gray-200 dark:border-white/5 transition-colors">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-20">
+            <h2 class="text-sm font-mono text-brand-purple font-bold uppercase tracking-widest mb-4">02. Guardrails · Claude Code · new in 0.2.0</h2>
+            <h3 class="text-4xl lg:text-5xl font-black font-display text-gray-900 dark:text-white uppercase tracking-tight">Plan. Scope. Verify.</h3>
+            <p class="text-gray-500 mt-4 max-w-2xl">vibeissue brings work to the agent; guardrails control <em>how</em> it is done. With Claude Code hooks the agent cannot edit code without a plan, touch files outside the issue's scope, or claim "done" with failing tests. Test, lint, and build commands are detected from your project type.</p>
+            <div class="w-20 h-1 bg-brand-purple mt-6"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            <div class="card-glow bg-gray-50 dark:bg-[#111] p-8 border border-gray-200 dark:border-white/10 relative">
+                <div class="text-brand-purple mb-6"><i class="fas fa-clipboard-list text-3xl"></i></div>
+                <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-3">Plan first</h4>
+                <p class="text-sm text-gray-500 leading-relaxed">No edits until <code>.vibeissue/PLAN.md</code> has a goal and acceptance criteria.</p>
+            </div>
+            <div class="card-glow bg-gray-50 dark:bg-[#111] p-8 border border-gray-200 dark:border-white/10 relative">
+                <div class="text-brand-pink mb-6"><i class="fas fa-crosshairs text-3xl"></i></div>
+                <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-3">No scope creep</h4>
+                <p class="text-sm text-gray-500 leading-relaxed">Editing a file not listed in the plan is blocked.</p>
+            </div>
+            <div class="card-glow bg-gray-50 dark:bg-[#111] p-8 border border-gray-200 dark:border-white/10 relative">
+                <div class="text-green-500 mb-6"><i class="fas fa-vial text-3xl"></i></div>
+                <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-3">No fake "done"</h4>
+                <p class="text-sm text-gray-500 leading-relaxed">Stopping with failing tests, unchecked criteria, or a huge diff is blocked.</p>
+            </div>
+            <div class="card-glow bg-gray-50 dark:bg-[#111] p-8 border border-gray-200 dark:border-white/10 relative">
+                <div class="text-gray-900 dark:text-white mb-6"><i class="fas fa-shield-halved text-3xl"></i></div>
+                <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-3">No destructive moves</h4>
+                <p class="text-sm text-gray-500 leading-relaxed"><code>push --force</code>, <code>reset --hard</code>, <code>rm -rf</code>, editing hooks or <code>.env</code>.</p>
+            </div>
+        </div>
+
+        <div class="code-block text-sm max-w-3xl">
+            <span class="comment"># in your project root</span><br>
+            <span class="cmd">vibeissue guardrails init</span><br>
+            <span class="comment"># then in Claude Code</span><br>
+            <span class="cmd">/next 42</span>
+        </div>
+        <p class="font-mono text-xs text-brand-purple mt-4">issue → plan → scoped edits → verification → lesson → PR "Closes #42"</p>
+        <p class="text-sm text-gray-500 mt-6 max-w-3xl">Cursor, Copilot and other agents get the same workflow as rules in <code>AGENTS.md</code>; <code>vibeissue guardrails check</code> can run as a git pre-push hook.</p>
+
+        <div class="mt-12 text-center">
+            <a href="/docs/agent/guardrails/" class="inline-flex items-center gap-2 text-sm font-bold font-mono text-brand-purple hover:text-brand-pink transition-colors">
+                <i class="fas fa-book"></i> Guardrails guide
+            </a>
+        </div>
+    </div>
+</section>
+
 <section class="py-32 px-6 bg-white dark:bg-brand-dark transition-colors bg-grid-pattern relative">
     <div class="absolute inset-0 bg-white/80 dark:bg-brand-dark/80"></div>
     <div class="max-w-4xl mx-auto relative z-10">
         <div class="text-center mb-16">
-            <h2 class="text-sm font-mono text-brand-purple font-bold uppercase tracking-widest mb-4">02. FAQ</h2>
+            <h2 class="text-sm font-mono text-brand-purple font-bold uppercase tracking-widest mb-4">03. FAQ</h2>
             <h3 class="text-4xl lg:text-5xl font-black font-display text-gray-900 dark:text-white uppercase tracking-tight">Before you clone</h3>
         </div>
         {% include accordion-faq.html %}

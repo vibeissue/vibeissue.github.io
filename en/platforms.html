@@ -51,7 +51,7 @@ permalink: /en/platforms/
                 </thead>
                 <tbody class="text-gray-600 dark:text-gray-400 divide-y divide-gray-200 dark:divide-white/10">
                     <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Cursor</td><td class="p-4 font-mono text-xs">.cursor/rules/github-issues.mdc</td><td class="p-4">Best-tested path · <code>alwaysApply</code></td></tr>
-                    <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Claude Code</td><td class="p-4 font-mono text-xs">CLAUDE.md · AGENTS.md</td><td class="p-4">VS Code, CLI, or desktop</td></tr>
+                    <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Claude Code</td><td class="p-4 font-mono text-xs">CLAUDE.md · AGENTS.md</td><td class="p-4">VS Code, CLI, or desktop · optional <a href="/docs/agent/guardrails/" class="text-brand-purple hover:underline">guardrail hooks</a></td></tr>
                     <tr><td class="p-4 font-bold text-gray-900 dark:text-white">GitHub Copilot</td><td class="p-4 font-mono text-xs">.github/copilot-instructions.md</td><td class="p-4">VS Code and Visual Studio</td></tr>
                     <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Windsurf</td><td class="p-4 font-mono text-xs">.windsurfrules</td><td class="p-4">Copy from AGENTS.md</td></tr>
                     <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Cline</td><td class="p-4 font-mono text-xs">.clinerules</td><td class="p-4">Custom instructions in VS Code</td></tr>
@@ -80,6 +80,7 @@ permalink: /en/platforms/
                     <li>Adopt vibeissue — copies <code>CLAUDE.md</code> and <code>AGENTS.md</code>.</li>
                     <li>Open the <strong>repository root</strong> in VS Code (not a subfolder).</li>
                     <li>Install Claude Code and ask: <em>"Open an issue for…"</em> — it should run the Python script.</li>
+                    <li>Optional: <code>vibeissue guardrails init</code> adds hooks that enforce plan → scoped edits → verification. Work an issue with <code>/next 42</code>.</li>
                 </ol>
             </div>
             <div class="card-glow bg-gray-50 dark:bg-[#111] p-8 border border-gray-200 dark:border-white/10">
