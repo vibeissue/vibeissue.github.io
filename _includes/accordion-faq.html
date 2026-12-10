@@ -1,5 +1,7 @@
 <!-- Accordion FAQ -->
-{% if page.lang == 'it' %}
+{% if include.faqs %}
+  {% assign faqs = include.faqs %}
+{% elsif page.lang == 'it' %}
   {% assign faqs = site.faq_it %}
 {% else %}
   {% assign faqs = site.faq_en %}

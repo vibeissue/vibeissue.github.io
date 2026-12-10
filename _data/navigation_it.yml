@@ -4,6 +4,8 @@
   url: "/it/get-started/"
 - title: "Piattaforme"
   url: "/it/platforms/"
+- title: "Guardrail"
+  url: "/it/guardrails/"
 - title: "Guida"
   url: "/docs/it/"
 - title: "GitHub"

@@ -1,0 +1,208 @@
+---
+layout: default
+title: "Guardrails for Claude Code — Vibeissue"
+lang: en
+locale: en_US
+description: "Guardrails for Claude Code: the agent can't edit code without a plan, step outside the issue's scope, or stop with failing tests. Ready-made hooks with vibeissue guardrails init."
+permalink: /en/guardrails/
+---
+
+<section class="relative pt-32 pb-20 overflow-hidden bg-grid-pattern border-b border-gray-200 dark:border-white/10">
+    <div class="absolute inset-0 bg-white/90 dark:bg-brand-dark/90 transition-colors"></div>
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-purple/10 border-l-2 border-brand-purple text-brand-purple text-xs font-mono font-bold uppercase mb-6">
+            <span class="w-2 h-2 rounded-none bg-brand-purple animate-pulse"></span>
+            New in 0.2.0 · Claude Code
+        </div>
+        <h1 class="text-5xl font-black font-display mb-6 text-gray-900 dark:text-white uppercase tracking-tighter">The agent writes the code.<br><span class="text-brand-purple">Guardrails</span> <span class="text-brand-pink">keep it in line.</span></h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed max-w-2xl">
+            AI coding agents don't fail at writing code: they fail at <strong>discipline</strong>. They touch files nobody asked for, refactor on a whim, and say "done ✅" with red tests. Using <strong>Claude Code hooks</strong>, vibeissue doesn't just describe the workflow: it <strong>enforces</strong> it.
+        </p>
+        <div class="code-block text-sm max-w-xl mb-8">
+            <span class="cmd">pip install vibeissue</span><br>
+            <span class="cmd">vibeissue guardrails init</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4">
+            <a href="/en/get-started/"
+                class="flex items-center justify-center gap-2 px-8 py-4 bg-brand-purple text-white font-bold font-mono text-sm hover:bg-brand-pink transition-colors border border-transparent">
+                <i class="fas fa-rocket"></i> Get started
+            </a>
+            <a href="/docs/agent/guardrails/"
+                class="flex items-center justify-center gap-2 px-8 py-4 border border-gray-300 dark:border-white/20 font-bold font-mono text-sm hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-gray-800 dark:text-white">
+                <i class="fas fa-book"></i> Full guide
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 px-6 bg-white dark:bg-brand-dark transition-colors">
+    <div class="max-w-5xl mx-auto">
+        <h2 class="text-sm font-mono text-brand-purple font-bold uppercase tracking-widest mb-4">01. The problem</h2>
+        <h3 class="text-4xl font-black font-display text-gray-900 dark:text-white uppercase tracking-tight mb-10">Without and with guardrails</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border border-gray-200 dark:border-white/10">
+                <thead class="bg-gray-50 dark:bg-[#111] text-xs uppercase font-mono text-gray-500">
+                    <tr>
+                        <th class="p-4 border-b border-gray-200 dark:border-white/10">What the agent does</th>
+                        <th class="p-4 border-b border-gray-200 dark:border-white/10">Without</th>
+                        <th class="p-4 border-b border-gray-200 dark:border-white/10">With guardrails</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-600 dark:text-gray-400 divide-y divide-gray-200 dark:divide-white/10">
+                    <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Starts editing right away</td><td class="p-4">Code with no written goal</td><td class="p-4">Blocked until <code>.vibeissue/PLAN.md</code> has a goal, files, and criteria</td></tr>
+                    <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Widens the task</td><td class="p-4">"While I was at it" touches other files</td><td class="p-4">Blocked: it may only edit files listed in the plan</td></tr>
+                    <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Claims "done"</td><td class="p-4">Even with red tests, lint, or build</td><td class="p-4">Can't stop: verification runs on its own and sends it back</td></tr>
+                    <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Huge diffs</td><td class="p-4">Hundreds of lines across dozens of files</td><td class="p-4">Default limits: 400 lines, 12 files</td></tr>
+                    <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Destructive commands</td><td class="p-4"><code>push --force</code>, <code>reset --hard</code>, <code>rm -rf</code></td><td class="p-4">Blocked, PowerShell included</td></tr>
+                    <tr><td class="p-4 font-bold text-gray-900 dark:text-white">Bends the rules</td><td class="p-4">Edits hooks, config, or <code>.env</code></td><td class="p-4">Protected files: it has to ask you</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 px-6 bg-gray-50 dark:bg-brand-surface border-y border-gray-200 dark:border-white/5 transition-colors">
+    <div class="max-w-5xl mx-auto">
+        <h2 class="text-sm font-mono text-brand-purple font-bold uppercase tracking-widest mb-4">02. How it works</h2>
+        <h3 class="text-4xl font-black font-display text-gray-900 dark:text-white uppercase tracking-tight mb-4">One command: <span class="text-brand-purple">/next 42</span></h3>
+        <p class="text-gray-500 mb-10 max-w-2xl">In Claude Code, type <code>/next</code> followed by the issue number. The agent takes it all the way to a pull request, and a hook checks every step.</p>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="card-glow bg-white dark:bg-[#111] p-6 border border-gray-200 dark:border-white/10">
+                <div class="text-brand-purple font-mono font-bold mb-2">1 · Issue</div>
+                <p class="text-sm text-gray-500">Reads the issue from GitHub with <code>vibeissue show 42</code>, then the project rules and past lessons.</p>
+            </div>
+            <div class="card-glow bg-white dark:bg-[#111] p-6 border border-gray-200 dark:border-white/10">
+                <div class="text-brand-purple font-mono font-bold mb-2">2 · Plan</div>
+                <p class="text-sm text-gray-500">Writes <code>.vibeissue/PLAN.md</code>: goal, files it will touch, acceptance criteria. No plan, no edits.</p>
+            </div>
+            <div class="card-glow bg-white dark:bg-[#111] p-6 border border-gray-200 dark:border-white/10">
+                <div class="text-brand-pink font-mono font-bold mb-2">3 · Scoped edits</div>
+                <p class="text-sm text-gray-500">A failing test first, then the smallest change. Only on the files in the plan.</p>
+            </div>
+            <div class="card-glow bg-white dark:bg-[#111] p-6 border border-gray-200 dark:border-white/10">
+                <div class="text-brand-pink font-mono font-bold mb-2">4 · Verification</div>
+                <p class="text-sm text-gray-500">When it tries to stop, tests, lint, and build run. If anything is red, it goes back to work.</p>
+            </div>
+            <div class="card-glow bg-white dark:bg-[#111] p-6 border border-gray-200 dark:border-white/10">
+                <div class="text-green-500 font-mono font-bold mb-2">5 · Lesson</div>
+                <p class="text-sm text-gray-500">If it made a mistake it could repeat, it adds a line to <code>LESSONS.md</code> and reads it next time.</p>
+            </div>
+            <div class="card-glow bg-white dark:bg-[#111] p-6 border border-gray-200 dark:border-white/10">
+                <div class="text-green-500 font-mono font-bold mb-2">6 · Pull request</div>
+                <p class="text-sm text-gray-500">Commit with <code>Fixes #42</code>, PR with <code>Closes #42</code>, and a summary comment on the issue.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 px-6 bg-white dark:bg-brand-dark transition-colors">
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12 items-start">
+        <div>
+            <h2 class="text-sm font-mono text-brand-purple font-bold uppercase tracking-widest mb-4">03. Blocks, live</h2>
+            <h3 class="text-4xl font-black font-display text-gray-900 dark:text-white uppercase tracking-tight mb-6">The agent reads why</h3>
+            <p class="text-gray-500 mb-4">When a hook blocks an action, Claude Code shows the message to the agent. It's not a silent failure: it says what is missing and how to fix it, and the agent corrects itself.</p>
+            <p class="text-gray-500">The lines next to this are the hooks' real messages, shortened (today they are written in Italian; the agent understands them either way). After 4 failed verification attempts the agent is allowed to stop, but the work stays marked as <strong>not done</strong>: no endless loops.</p>
+        </div>
+        <div class="relative bg-[#0a0a0a] rounded-lg border border-brand-purple/30 shadow-2xl overflow-hidden font-mono text-xs">
+            <div class="bg-[#111] px-3 py-1.5 flex items-center justify-between border-b border-white/10">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <div class="text-gray-500 text-[11px]">claude code — /next 42</div>
+            </div>
+            <div class="px-3 py-2.5 space-y-1 text-gray-300 leading-snug">
+                <div class="opacity-70 text-brand-purpleLight">● Edit app.py</div>
+                <div class="text-brand-pink">BLOCCATO: nessun piano. Prima di toccare il codice scrivi .vibeissue/PLAN.md</div>
+                <div class="opacity-30 text-gray-500"># blocked: no plan — write .vibeissue/PLAN.md first</div>
+                <div class="opacity-70 text-brand-purpleLight mt-1.5">● Write .vibeissue/PLAN.md</div>
+                <div class="opacity-70 text-brand-purpleLight mt-1.5">● Edit utils/helpers.py</div>
+                <div class="text-brand-pink">BLOCCATO: 'utils/helpers.py' non e' nel piano. File consentiti: app.py, tests/test_app.py</div>
+                <div class="opacity-30 text-gray-500"># blocked: file not in the plan</div>
+                <div class="opacity-70 text-brand-purpleLight mt-1.5">● Bash git push --force</div>
+                <div class="text-brand-pink">BLOCCATO: il comando contiene 'git push --force', che non e' consentito.</div>
+                <div class="opacity-70 text-brand-purpleLight mt-1.5">● "Done ✅"</div>
+                <div class="text-brand-pink">NON HAI FINITO (tentativo 1/4). Problemi:</div>
+                <div class="text-gray-400">- Verifica fallita: `python -m pytest -q` (exit 1)</div>
+                <div class="opacity-30 text-gray-500"># you are not done: tests failed</div>
+                <div class="opacity-70 text-brand-purpleLight mt-1.5">● Edit app.py · tests green · criteria [x]</div>
+                <div class="text-green-400 font-bold">✓ verification passed → commit "Fixes #42" → PR</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 px-6 bg-gray-50 dark:bg-brand-surface border-y border-gray-200 dark:border-white/5 transition-colors">
+    <div class="max-w-5xl mx-auto">
+        <h2 class="text-sm font-mono text-brand-purple font-bold uppercase tracking-widest mb-4">04. Details</h2>
+        <h3 class="text-4xl font-black font-display text-gray-900 dark:text-white uppercase tracking-tight mb-10">Zero config, no magic</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="card-glow bg-white dark:bg-[#111] p-8 border border-gray-200 dark:border-white/10">
+                <div class="text-brand-purple mb-6"><i class="fas fa-magnifying-glass text-3xl"></i></div>
+                <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-3">Verification detected for you</h4>
+                <p class="text-sm text-gray-500 leading-relaxed">Verification commands come from your project files: Python (pytest, ruff), Node (npm/pnpm scripts), Go, Rust, .NET, PHP/composer, Jekyll. To see them: <code>vibeissue guardrails detect</code>.</p>
+            </div>
+            <div class="card-glow bg-white dark:bg-[#111] p-8 border border-gray-200 dark:border-white/10">
+                <div class="text-brand-pink mb-6"><i class="fas fa-sliders text-3xl"></i></div>
+                <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-3">Rules in one file</h4>
+                <p class="text-sm text-gray-500 leading-relaxed">Limits, blocked commands, protected files, and verification commands live in <code>.claude/guardrails.json</code>. You edit it; the agent can't.</p>
+            </div>
+            <div class="card-glow bg-white dark:bg-[#111] p-8 border border-gray-200 dark:border-white/10">
+                <div class="text-green-500 mb-6"><i class="fas fa-layer-group text-3xl"></i></div>
+                <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-3">Not just Claude Code</h4>
+                <p class="text-sm text-gray-500 leading-relaxed">Cursor, Copilot, and other agents get the same workflow as rules in <code>AGENTS.md</code>. There they are instructions, not blocks: for the final check use <code>vibeissue guardrails check</code> as a git pre-push hook.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 px-6 bg-white dark:bg-brand-dark transition-colors">
+    <div class="max-w-4xl mx-auto">
+        <h2 class="text-sm font-mono text-brand-purple font-bold uppercase tracking-widest mb-4">05. Actually tested</h2>
+        <h3 class="text-4xl font-black font-display text-gray-900 dark:text-white uppercase tracking-tight mb-6">A real issue, a real agent</h3>
+        <p class="text-gray-500 mb-6">Before release we gave Claude Code an issue on Windows, guardrails installed, no help:</p>
+        <ul class="text-sm text-gray-500 space-y-3 mb-6">
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-1"></i> it wrote the plan in <code>.vibeissue/PLAN.md</code> on its own;</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-1"></i> an edit with the goal still empty was blocked;</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-1"></i> a PowerShell <code>Remove-Item -Recurse</code> was blocked;</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-1"></i> it tried to stop too early: sent back, it fixed the problem and finished with green verification;</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-1"></i> the final diff touched only the two files in the plan: <code>app.py</code> and <code>tests/test_app.py</code>.</li>
+        </ul>
+        <p class="text-sm text-gray-500">On top of that, 49 automated tests cover hooks and commands, and run on Linux at every release.</p>
+    </div>
+</section>
+
+<section class="py-20 px-6 bg-gray-50 dark:bg-brand-surface border-y border-gray-200 dark:border-white/5 transition-colors">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-sm font-mono text-brand-purple font-bold uppercase tracking-widest mb-4">06. FAQ</h2>
+            <h3 class="text-4xl lg:text-5xl font-black font-display text-gray-900 dark:text-white uppercase tracking-tight">About guardrails</h3>
+        </div>
+        {% include accordion-faq.html faqs=site.data.faq_guardrails_en %}
+    </div>
+</section>
+
+<section class="py-32 px-6 bg-[#0a0a0a] text-white border-y border-white/10">
+    <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-5xl lg:text-6xl font-black font-display mb-6 uppercase tracking-tight">Try it on a real issue</h2>
+        <p class="text-xl text-gray-400 mb-10">Install, enable guardrails in your project root, and give Claude Code an open issue.</p>
+        <div class="code-block text-sm max-w-xl mx-auto text-left mb-10">
+            <span class="cmd">pip install vibeissue</span><br>
+            <span class="cmd">vibeissue guardrails init</span><br>
+            <span class="comment"># then in Claude Code</span><br>
+            <span class="cmd">/next 42</span>
+        </div>
+        <div class="flex justify-center gap-4 flex-wrap">
+            <a href="{{ site.cta.github_url }}"
+                class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-purple text-white font-bold font-mono hover:bg-brand-pink transition-colors"
+                target="_blank" rel="noopener">
+                <i class="fab fa-github"></i> github.com/vibeissue/vibeissue
+            </a>
+            <a href="/docs/agent/guardrails/"
+                class="inline-flex items-center justify-center gap-2 px-8 py-4 border border-white/20 text-white font-bold font-mono hover:bg-white/5 transition-colors">
+                <i class="fas fa-book"></i> Guardrails guide
+            </a>
+        </div>
+    </div>
+</section>

@@ -4,7 +4,7 @@ title: "Vibeissue — GitHub Issues dagli agenti AI"
 lang: it
 alt: /en/
 locale: it_IT
-description: "Vibe coding con agenti AI? Traccia bug e task su GitHub Issues — Windows, macOS, Linux. Cursor, Claude Code, Copilot e altro. CLI Python, zero PowerShell."
+description: "Vibe coding con agenti AI? Traccia bug e task su GitHub Issues — Windows, macOS, Linux. Cursor, Claude Code, Copilot e altro. Guardrail per Claude Code: piano, scope, test verdi. CLI Python, zero PowerShell."
 permalink: /it/
 ---
 
@@ -13,6 +13,12 @@ permalink: /it/
 
     <div class="max-w-7xl mx-auto hero-index__grid grid gap-8 items-center px-6 w-full relative z-10">
         <div class="reveal active min-w-0">
+            <div class="mb-4">
+                <a href="/it/guardrails/"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-none bg-brand-pink/10 border-l-4 border-brand-pink text-xs font-mono font-bold tracking-widest uppercase text-brand-pink hover:bg-brand-pink/20 transition-colors">
+                    Novità 0.2.0 · Guardrail per Claude Code <i class="fas fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
             <div
                 class="inline-flex items-center gap-2 px-4 py-2 rounded-none bg-brand-purple/10 border-l-4 border-brand-purple text-xs font-mono tracking-widest uppercase mb-8 text-brand-purple dark:text-brand-purpleLight">
                 <span class="w-2 h-2 rounded-none bg-brand-purple animate-pulse"></span>
@@ -24,7 +30,7 @@ permalink: /it/
                 <span class="text-brand-pink">GitHub.</span>
             </h1>
             <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-xl lg:max-w-2xl leading-relaxed">
-                Con LLM e iterazione rapida perdi il filo di bug, task e idee sparse in conversazione. <strong>Vibeissue</strong> collega <strong>qualsiasi agente AI</strong> (Cursor, Claude Code, Copilot, …) al tracker ufficiale su <strong>Windows, macOS e Linux</strong>: l'agente esegue <code class="text-brand-purple">python scripts/github_issue.py</code> e crea issue vere — senza <code>gh</code> CLI e senza script PowerShell.
+                Con LLM e iterazione rapida perdi il filo di bug, task e idee sparse in conversazione. <strong>Vibeissue</strong> collega <strong>qualsiasi agente AI</strong> (Cursor, Claude Code, Copilot, …) al tracker ufficiale su <strong>Windows, macOS e Linux</strong>: l'agente esegue <code class="text-brand-purple">python scripts/github_issue.py</code> e crea issue vere — senza <code>gh</code> CLI e senza script PowerShell. E con i <a href="/it/guardrails/" class="text-brand-purple hover:underline">guardrail</a> Claude Code non chiude finché i test non sono verdi.
             </p>
             <div class="flex flex-col sm:flex-row gap-4">
                 <a href="{{ site.cta.github_url }}"
@@ -48,8 +54,8 @@ permalink: /it/
                     <div>Cursor · Claude · Copilot</div>
                 </div>
                 <div>
-                    <div class="text-gray-900 dark:text-white font-bold text-lg mb-1 font-mono">SO</div>
-                    <div>Win · macOS · Linux</div>
+                    <div class="text-gray-900 dark:text-white font-bold text-lg mb-1 font-mono">Guard</div>
+                    <div>Piano → verifica</div>
                 </div>
                 <div>
                     <div class="text-green-500 font-bold text-lg mb-1 font-mono">MIT</div>
@@ -170,12 +176,9 @@ permalink: /it/
             <span class="comment"># poi in Claude Code</span><br>
             <span class="cmd">/next 42</span>
         </div>
-        <p class="font-mono text-xs text-brand-purple mt-4">issue → piano → modifiche nello scope → verifica → lezione → PR "Closes #42"</p>
-        <p class="text-sm text-gray-500 mt-6 max-w-3xl">Cursor, Copilot e gli altri agenti ricevono lo stesso flusso come regole in <code>AGENTS.md</code>; <code>vibeissue guardrails check</code> può girare come hook git pre-push.</p>
-
         <div class="mt-12 text-center">
-            <a href="/docs/it/agent/guardrails/" class="inline-flex items-center gap-2 text-sm font-bold font-mono text-brand-purple hover:text-brand-pink transition-colors">
-                <i class="fas fa-book"></i> Guida ai guardrail
+            <a href="/it/guardrails/" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-purple text-white font-bold font-mono text-sm hover:bg-brand-pink transition-colors">
+                Scopri i guardrail <i class="fas fa-arrow-right text-xs"></i>
             </a>
         </div>
     </div>
