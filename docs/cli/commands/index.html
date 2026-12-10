@@ -1046,6 +1046,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#show-issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show issue
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guardrails-claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardrails (Claude Code)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#comment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1230,6 +1252,34 @@
     
   
     Commits and PRs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent/guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardrails (Claude Code)
   
 
     
@@ -1494,6 +1544,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#show-issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show issue
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guardrails-claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardrails (Claude Code)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#comment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1583,25 +1655,37 @@
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>edit<span class="w"> </span><span class="m">42</span><span class="w"> </span>--labels<span class="w"> </span>task,priority-low,area-docs
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>edit<span class="w"> </span><span class="m">42</span><span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;Retitled&quot;</span><span class="w"> </span>--labels<span class="w"> </span>bug,priority-high
 </code></pre></div>
+<h2 id="show-issue">Show issue<a class="headerlink" href="#show-issue" title="Permanent link">&para;</a></h2>
+<p>Title, state, labels, body and comments of one issue. Used by the <code>/next</code> guardrails command to read an issue without <code>gh</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>show<span class="w"> </span><span class="m">42</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>show<span class="w"> </span><span class="m">42</span><span class="w"> </span>--json
+</code></pre></div>
+<h2 id="guardrails-claude-code">Guardrails (Claude Code)<a class="headerlink" href="#guardrails-claude-code" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>vibeissue<span class="w"> </span>guardrails<span class="w"> </span>init<span class="w"> </span><span class="o">[</span>--lang<span class="w"> </span>en<span class="p">|</span>it<span class="o">]</span><span class="w"> </span><span class="o">[</span>--python<span class="w"> </span>CMD<span class="o">]</span><span class="w"> </span><span class="o">[</span>--force<span class="o">]</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>vibeissue<span class="w"> </span>guardrails<span class="w"> </span>detect
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>vibeissue<span class="w"> </span>guardrails<span class="w"> </span>check<span class="w">     </span><span class="c1"># exit 1 if verification fails, usable as git pre-push hook</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>vibeissue<span class="w"> </span>guardrails<span class="w"> </span>status
+</code></pre></div>
+<p>See <a href="../../agent/guardrails/">Guardrails</a>.</p>
 <h2 id="comment">Comment<a class="headerlink" href="#comment" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>comment<span class="w"> </span><span class="m">42</span><span class="w"> </span>--body<span class="w"> </span><span class="s2">&quot;Fix applied in commit abc123&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>comment<span class="w"> </span><span class="m">42</span><span class="w"> </span>--body<span class="w"> </span><span class="s2">&quot;Fix applied in commit abc123&quot;</span>
 </code></pre></div>
 <h2 id="close">Close<a class="headerlink" href="#close" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>close<span class="w"> </span><span class="m">42</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>close<span class="w"> </span><span class="m">42</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Duplicate of #40&quot;</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>close-batch<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">11</span><span class="w"> </span><span class="m">12</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Deprioritized backlog&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>close<span class="w"> </span><span class="m">42</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>close<span class="w"> </span><span class="m">42</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Duplicate of #40&quot;</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>close-batch<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">11</span><span class="w"> </span><span class="m">12</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Deprioritized backlog&quot;</span>
 </code></pre></div>
 <h2 id="import-batch-migrate-from-local-tracker">Import batch (migrate from local tracker)<a class="headerlink" href="#import-batch-migrate-from-local-tracker" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cp<span class="w"> </span>tracker/import-manifest.example.json<span class="w"> </span>tracker/import-manifest.json
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1"># edit import-manifest.json</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>import<span class="w"> </span>--dry-run
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>import<span class="w"> </span>--apply
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>cp<span class="w"> </span>tracker/import-manifest.example.json<span class="w"> </span>tracker/import-manifest.json
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="c1"># edit import-manifest.json</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>import<span class="w"> </span>--dry-run
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>import<span class="w"> </span>--apply
 </code></pre></div>
 <p>Include <strong><code>Legacy ID:</code></strong> in each imported body to prevent duplicates on re-import:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="gs">**Legacy ID:**</span> <span class="sb">`BUG-001`</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="gs">**Legacy ID:**</span> <span class="sb">`BUG-001`</span>
 </code></pre></div>
 <h2 id="override-repo-slug">Override repo slug<a class="headerlink" href="#override-repo-slug" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>--repo<span class="w"> </span>myorg/my-app<span class="w"> </span>list
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>python<span class="w"> </span>scripts/github_issue.py<span class="w"> </span>--repo<span class="w"> </span>myorg/my-app<span class="w"> </span>list
 </code></pre></div>
 
 

@@ -879,6 +879,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guardrail-consigliati" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardrail (consigliati)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#suggerimenti-vs-code" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1210,6 +1221,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent/guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardrail (Claude Code)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1439,6 +1478,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guardrail-consigliati" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardrail (consigliati)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#suggerimenti-vs-code" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1502,6 +1552,11 @@
 </ol>
 <h2 id="verifica">Verifica<a class="headerlink" href="#verifica" title="Permanent link">&para;</a></h2>
 <p>Chiedi: <em>«Crea un'issue GitHub [Bug] Test da Claude»</em> — Claude deve eseguire lo script Python.</p>
+<h2 id="guardrail-consigliati">Guardrail (consigliati)<a class="headerlink" href="#guardrail-consigliati" title="Permanent link">&para;</a></h2>
+<p>Claude Code supporta gli <strong>hook</strong>, quindi vibeissue può <em>imporre</em> un flusso disciplinato invece di limitarsi a descriverlo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vibeissue<span class="w"> </span>guardrails<span class="w"> </span>init
+</code></pre></div>
+<p>Poi in Claude Code scrivi <code>/next 42</code>. L'agente deve scrivere un piano, può modificare solo i file previsti e non può fermarsi finché test, lint e build non passano. Vedi <a href="../../agent/guardrails/">Guardrail</a>.</p>
 <h2 id="suggerimenti-vs-code">Suggerimenti VS Code<a class="headerlink" href="#suggerimenti-vs-code" title="Permanent link">&para;</a></h2>
 <ul>
 <li>I comandi shell nel terminale integrato ereditano le variabili utente dopo il riavvio dell'IDE.</li>
@@ -1532,6 +1587,14 @@
 <tr>
 <td>Token mancante</td>
 <td>Riavvia VS Code dopo la variabile d'ambiente</td>
+</tr>
+<tr>
+<td>Ogni modifica viene bloccata</td>
+<td>Guardrail attivi e nessun piano: usa <code>/next N</code></td>
+</tr>
+<tr>
+<td>Errore hook <code>python: not found</code></td>
+<td><code>vibeissue guardrails init --python python3 --force</code></td>
 </tr>
 </tbody>
 </table>

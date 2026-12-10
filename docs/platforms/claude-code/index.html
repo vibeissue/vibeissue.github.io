@@ -879,6 +879,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guardrails-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardrails (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#vs-code-tips" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1210,6 +1221,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent/guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardrails (Claude Code)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1439,6 +1478,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guardrails-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardrails (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#vs-code-tips" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1502,6 +1552,11 @@
 </ol>
 <h2 id="verify">Verify<a class="headerlink" href="#verify" title="Permanent link">&para;</a></h2>
 <p>Ask: <em>"Create a GitHub issue titled [Bug] Test from Claude"</em> — Claude should execute the Python script.</p>
+<h2 id="guardrails-recommended">Guardrails (recommended)<a class="headerlink" href="#guardrails-recommended" title="Permanent link">&para;</a></h2>
+<p>Claude Code supports <strong>hooks</strong>, so vibeissue can <em>enforce</em> a disciplined workflow instead of only describing it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vibeissue<span class="w"> </span>guardrails<span class="w"> </span>init
+</code></pre></div>
+<p>Then run <code>/next 42</code> in Claude Code. The agent must write a plan, may edit only the planned files, and cannot stop until tests, lint and build pass. See <a href="../../agent/guardrails/">Guardrails</a>.</p>
 <h2 id="vs-code-tips">VS Code tips<a class="headerlink" href="#vs-code-tips" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Shell commands run from integrated terminal inherit user env vars after IDE restart.</li>
@@ -1532,6 +1587,14 @@
 <tr>
 <td>Token missing</td>
 <td>Restart VS Code after env var change</td>
+</tr>
+<tr>
+<td>Every edit is blocked</td>
+<td>Guardrails active and no plan yet: use <code>/next N</code></td>
+</tr>
+<tr>
+<td>Hook error <code>python: not found</code></td>
+<td><code>vibeissue guardrails init --python python3 --force</code></td>
 </tr>
 </tbody>
 </table>
